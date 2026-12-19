@@ -14,12 +14,11 @@ from typing import Iterable
 
 from PIL import Image
 
-from .upstream import HF_DATASET, HF_REVISION, PROMPTS, SETTINGS, construct_prompt
+from .upstream import HF_DATASET, HF_REVISION, PROMPTS, SETTINGS, build_prompt, construct_prompt
 
 TEMPLATE_DIR = Path(__file__).parent / "task-template"
 PARITY_RATE = 0.1
 PARITY_SEED = 42
-MAX_IMAGES = 7
 
 
 def sanitize(text: str) -> str:
@@ -129,7 +128,13 @@ class MMMUProAdapter:
         images_dir = task_dir / "environment" / "task" / "images"
         images_dir.mkdir(parents=True)
         image_files: dict[int, str] = {}
-        sources = [(1, row["image"])] if setting == "vision" else [(n, row.get(f"image_{n}")) for n in range(1, MAX_IMAGES + 1)]
+        options = ast.literal_eval(str(row["options"]))
+        if setting == "vision":
+            sources = [(1, row["image"])]
+        else:
+            # Upstream sends only images named by an <image N> tag in the question or options.
+            _, order = build_prompt({"setting": setting, "question": row["question"], "options": options}, "cot")
+            sources = [(n, row.get(f"image_{n}")) for n in sorted(set(order))]
         for n, image in sources:
             if image is None:
                 continue
@@ -138,7 +143,6 @@ class MMMUProAdapter:
             (images_dir / file_name).write_bytes(data)
             image_files[n] = file_name
 
-        options = ast.literal_eval(str(row["options"]))
         record = {"setting": setting, "images": image_files}
         if setting == "standard":
             record["question"] = row["question"]

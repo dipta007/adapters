@@ -75,3 +75,19 @@ def test_task_names_unique_and_parity_split(datasets_by_setting):
     chosen = parity_ids(standard.select_columns(["id", "subject"]))
     assert chosen == parity_ids(standard.select_columns(["id", "subject"]))
     assert len(chosen) == 174
+
+
+def test_only_tagged_images_are_shipped(datasets_by_setting, tmp_path):
+    # These two rows have image columns that no <image N> tag uses, so upstream never sends them.
+    ds = datasets_by_setting["standard"]
+    fns = upstream_infer("cot")
+    ids = ["validation_Pharmacy_4", "validation_Pharmacy_22"]
+    MMMUProAdapter(tmp_path, task_ids=[task_name("standard", i) for i in ids], settings=["standard"]).run()
+    for upstream_id in ids:
+        doc = ds[ds["id"].index(upstream_id)]
+        task_dir = tmp_path / task_name("standard", upstream_id)
+        _, order = fns["mmmu_doc_to_text"](doc)
+        shipped = sorted(int(p.stem.split("_")[1]) for p in (task_dir / "environment" / "task" / "images").iterdir())
+        assert shipped == sorted(set(order)), upstream_id
+        prompt, images = load_request_inputs(task_dir / "environment" / "task", "cot")
+        assert build_payload("m", prompt, images)["messages"][1]["content"] == upstream_content(fns, "standard", doc, "cot")
