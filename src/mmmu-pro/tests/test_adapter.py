@@ -1,0 +1,26 @@
+import io
+
+import pytest
+from PIL import Image
+
+from mmmu_pro.adapter import MMMUProAdapter
+
+
+def png() -> bytes:
+    buf = io.BytesIO()
+    Image.new("RGB", (2, 2)).save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def test_failed_task_leaves_nothing_and_rerun_writes_it(tmp_path):
+    row = {"id": "validation_Art_1", "subject": "Art", "question": "<image 1> Which one?", "options": "['A1', 'B1']", "answer": "A", "image_1": {"bytes": b"not an image"}}
+    adapter = MMMUProAdapter(tmp_path)
+    with pytest.raises(Exception):
+        adapter._write_task("standard", row, "standard-validation-art-1", "Easy")
+    assert list(tmp_path.iterdir()) == []
+
+    row["image_1"] = {"bytes": png()}
+    task_dir = adapter._write_task("standard", row, "standard-validation-art-1", "Easy")
+    assert task_dir == tmp_path / "standard-validation-art-1"
+    assert (task_dir / "tests" / "config.json").exists()
+    assert [p.name for p in tmp_path.iterdir()] == ["standard-validation-art-1"]

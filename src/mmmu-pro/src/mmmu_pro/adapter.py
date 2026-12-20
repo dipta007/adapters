@@ -118,11 +118,23 @@ class MMMUProAdapter:
         return written
 
     def _write_task(self, setting: str, row: dict, name: str, difficulty: str | None) -> Path | None:
-        task_dir = self.output_dir / name
-        if task_dir.exists():
-            if not self.overwrite:
-                return None
-            shutil.rmtree(task_dir)
+        final_dir = self.output_dir / name
+        if final_dir.exists() and not self.overwrite:
+            return None
+        # Build in a staging dir so a failed write never leaves a half-made task behind.
+        task_dir = self.output_dir / f".{name}.partial"
+        shutil.rmtree(task_dir, ignore_errors=True)
+        try:
+            self._fill_task(task_dir, setting, row, name, difficulty)
+        except BaseException:
+            shutil.rmtree(task_dir, ignore_errors=True)
+            raise
+        if final_dir.exists():
+            shutil.rmtree(final_dir)
+        task_dir.rename(final_dir)
+        return final_dir
+
+    def _fill_task(self, task_dir: Path, setting: str, row: dict, name: str, difficulty: str | None) -> None:
         shutil.copytree(TEMPLATE_DIR, task_dir, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
 
         images_dir = task_dir / "environment" / "task" / "images"
@@ -175,4 +187,3 @@ class MMMUProAdapter:
         for key, value in values.items():
             toml = toml.replace("{" + key + "}", value)
         (task_dir / "task.toml").write_text(toml)
-        return task_dir
