@@ -5,18 +5,18 @@ resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version < '3.14' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
-    "python_full_version < '3.14' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version < '3.14' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
+    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.14' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
+    "python_full_version < '3.14' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version < '3.14' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version < '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
     "python_full_version < '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version < '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
@@ -227,6 +227,20 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz", hash = "sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb", size = 310971, upload-time = "2026-11-01T11:20:07.282Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl", hash = "sha256:c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026", size = 134521, upload-time = "2026-11-01T11:20:05.59Z" },
+]
+
+[[package]]
+name = "atif"
+version = "2.0.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c3/d2/eb43747207f40fff5862d02aeb47d658b9fa66d9a1e28f505893aea1e8df/atif-2.0.0.tar.gz", hash = "sha256:20c75b375062c4870c962161438e981ef81c2188bff2208c3bdce73d8fe2ff90", size = 418008, upload-time = "2026-12-18T17:23:35.145Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/04/07/81cbfc5d0940cb7079c12c0e0995d70fe5876d17d89549a6315b3c379e1c/atif-2.0.0-py3-none-any.whl", hash = "sha256:23a8a81d64e5ccab7b96f95e351f4314931f677e034202f04c741ba3528309e2", size = 511047, upload-time = "2026-12-18T17:23:34.09Z" },
+]
+
+[package.optional-dependencies]
+pydantic = [
+    { name = "pydantic" },
 ]
 
 [[package]]
@@ -1020,9 +1034,10 @@ wheels = [
 
 [[package]]
 name = "harbor"
-version = "0.29.0"
+version = "0.30.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
+    { name = "atif", extra = ["pydantic"] },
     { name = "certifi" },
     { name = "cryptography" },
     { name = "dirhash" },
@@ -1050,9 +1065,9 @@ dependencies = [
     { name = "uvicorn" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/89/92/f24cc84325014aa16433c8262410473867d581966ec25380ce405ec0b22d/harbor-0.29.0.tar.gz", hash = "sha256:8e36d3c8841f27136606011373b110a5aff2b34cc7cc1d1348e033a2b8271fef", size = 2772171, upload-time = "2026-12-17T19:18:52.893Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fd/71/3174d659cf5344539332bda23b12edc4fbf8e96c1d5593ed24efd3b458ff/harbor-0.30.0.tar.gz", hash = "sha256:04944c217862ff08a8db54e37311479248f9cf1ed81d8e5d3df3a6a9acc5dd42", size = 2775468, upload-time = "2026-12-18T19:13:07.297Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/66/5c/0b74669d4af0a47ed59b876d48204b9b5655dcb1d0edf893a6866a2c7315/harbor-0.29.0-py3-none-any.whl", hash = "sha256:9f7851484c8391e461591947f2d265e5b0791ef77746cbc25f935dbacf40968d", size = 3036478, upload-time = "2026-12-17T19:18:50.957Z" },
+    { url = "https://files.pythonhosted.org/packages/29/cf/5b07879db4faa205c8ca5d7820df435f149be0b3c9d8ab7c1184f50399ab/harbor-0.30.0-py3-none-any.whl", hash = "sha256:2c51370f76dd17659e6a27e064362cc584e86b93111109845e6951486635e617", size = 3040472, upload-time = "2026-12-18T19:12:47.804Z" },
 ]
 
 [[package]]
@@ -1092,15 +1107,17 @@ parity = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "harbor" },
     { name = "numpy" },
     { name = "pytest" },
     { name = "pyyaml" },
+    { name = "requests" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "datasets", specifier = ">=3.2.0,<5" },
-    { name = "harbor", marker = "extra == 'parity'", specifier = "==0.29.0" },
+    { name = "harbor", marker = "extra == 'parity'", specifier = ">=0.29.0" },
     { name = "pillow", specifier = ">=10.0.0" },
     { name = "requests", marker = "extra == 'parity'", specifier = ">=2.31.0" },
 ]
@@ -1108,9 +1125,11 @@ provides-extras = ["parity"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "harbor", specifier = ">=0.29.0" },
     { name = "numpy", specifier = ">=1.26.0" },
     { name = "pytest", specifier = ">=8,<9" },
     { name = "pyyaml", specifier = ">=6.0" },
+    { name = "requests", specifier = ">=2.31.0" },
 ]
 
 [[package]]

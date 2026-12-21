@@ -16,7 +16,7 @@ dependencies = [
 # Running the parity agent under Harbor. The agent sends upstream's request
 # (mmmu-pro/infer/infer_gpt.py) with `requests`, as upstream does.
 parity = [
-    "harbor==0.29.0",
+    "harbor>=0.29.0",
     "requests>=2.31.0",
 ]
 
@@ -27,6 +27,9 @@ dev = [
     "pytest>=8,<9",
     "numpy>=1.26.0",
     "pyyaml>=6.0",
+    # test_prompt_fidelity imports the parity agent.
+    "harbor>=0.29.0",
+    "requests>=2.31.0",
 ]
 
 [project.scripts]
