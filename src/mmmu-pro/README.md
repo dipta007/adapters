@@ -128,7 +128,7 @@ Links: original benchmark [MMMU-Benchmark/MMMU](https://github.com/MMMU-Benchmar
 ## Installation / Prerequisites
 
 - Docker and [uv](https://docs.astral.sh/uv/).
-- Harbor 0.29.0 or newer (`uv tool install harbor`, or `uv sync --extra parity` in `src/mmmu-pro`). Tested on 0.29.0 and 0.30.0.
+- Harbor 0.29.0 or newer (`uv tool install harbor`, or `uv sync --extra parity` in `src/mmmu-pro`). Tested on 0.29.0 and 0.30.0. `uv.lock` pins 0.29.0, the version the parity runs used.
 - Hugging Face access to `MMMU/MMMU_Pro` (public, no login needed).
 - For parity or agent runs: `OPENAI_API_KEY` (and optionally `OPENAI_BASE_URL`).
 

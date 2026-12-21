@@ -24,3 +24,10 @@ def test_failed_task_leaves_nothing_and_rerun_writes_it(tmp_path):
     assert task_dir == tmp_path / "standard-validation-art-1"
     assert (task_dir / "tests" / "config.json").exists()
     assert [p.name for p in tmp_path.iterdir()] == ["standard-validation-art-1"]
+
+
+def test_tag_without_image_fails(tmp_path):
+    row = {"id": "validation_Art_1", "subject": "Art", "question": "<image 1> Which one?", "options": "['A1', 'B1']", "answer": "A", "image_1": None}
+    with pytest.raises(ValueError, match="<image 1> has no image data"):
+        MMMUProAdapter(tmp_path)._write_task("standard", row, "standard-validation-art-1", "Easy")
+    assert list(tmp_path.iterdir()) == []

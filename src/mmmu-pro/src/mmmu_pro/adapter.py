@@ -149,7 +149,7 @@ class MMMUProAdapter:
             sources = [(n, row.get(f"image_{n}")) for n in sorted(set(order))]
         for n, image in sources:
             if image is None:
-                continue
+                raise ValueError(f"{name}: <image {n}> has no image data")
             data = image["bytes"]
             file_name = f"image_{n}.{image_ext(data)}"
             (images_dir / file_name).write_bytes(data)
