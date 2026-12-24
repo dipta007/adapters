@@ -109,7 +109,7 @@ uv run mmmu-pro --split parity --output-dir ../../datasets/mmmu-pro-parity
 cd ../.. && OPENAI_API_KEY=... uv run --project src/mmmu-pro --extra parity harbor run -c src/mmmu-pro/mmmu-pro-parity.yaml   # once per run
 ```
 
-Links: original benchmark [MMMU-Benchmark/MMMU](https://github.com/MMMU-Benchmark/MMMU), parity fork [dipta007/MMMU@harbor-parity](https://github.com/dipta007/MMMU/tree/harbor-parity), adapter PR [harbor-index/adapters#134](https://github.com/harbor-index/adapters/pull/134), dataset PR [harbor-datasets#77](https://huggingface.co/datasets/harborframework/harbor-datasets/discussions/77), parity results [parity-experiments#386](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/386) (files in [this mirror](https://huggingface.co/datasets/dipta007/mmmu-pro-parity-experiments/tree/9fd9bf2a96f247742b5e75cb49f644630b0d871c/adapters/mmmu-pro), because the shared repo is over the Hub's file limit).
+Links: original benchmark [MMMU-Benchmark/MMMU](https://github.com/MMMU-Benchmark/MMMU), parity fork [dipta007/MMMU@harbor-parity](https://github.com/dipta007/MMMU/tree/harbor-parity), adapter PR [harbor-index/adapters#134](https://github.com/harbor-index/adapters/pull/134), dataset PR [harbor-datasets#77](https://huggingface.co/datasets/harborframework/harbor-datasets/discussions/77), parity results [parity-experiments-1#11](https://huggingface.co/datasets/harbor-index/parity-experiments-1/discussions/11).
 
 ## Notes & Caveats
 
