@@ -31,3 +31,19 @@ def test_tag_without_image_fails(tmp_path):
     with pytest.raises(ValueError, match="<image 1> has no image data"):
         MMMUProAdapter(tmp_path)._write_task("standard", row, "standard-validation-art-1", "Easy")
     assert list(tmp_path.iterdir()) == []
+
+
+def test_run_removes_stale_staging_dirs(tmp_path, monkeypatch):
+    stale = tmp_path / ".standard-validation-art-1.partial"
+    stale.mkdir()
+    (stale / "task.toml").write_text("")
+    done = tmp_path / "standard-validation-art-2"
+    done.mkdir()
+
+    class Empty(list):
+        def select_columns(self, columns):
+            return self
+
+    monkeypatch.setattr(MMMUProAdapter, "_load", lambda self, setting: Empty())
+    assert MMMUProAdapter(tmp_path).run() == []
+    assert list(tmp_path.iterdir()) == [done]

@@ -76,7 +76,7 @@ uv run mmmu-pro --setting vision --limit 10 --output-dir /tmp/mmmu-pro-sample
 uv run mmmu-pro --task-ids test_History_1 --output-dir /tmp/one                 # both settings
 ```
 
-Flags: `--output-dir`, `--limit`, `--overwrite`, `--task-ids` (Harbor names or upstream ids), `--split {full,parity}`, `--setting {all,standard,vision}`.
+Flags: `--output-dir`, `--limit`, `--overwrite`, `--task-ids` (Harbor names or upstream ids), `--split {full,parity}`, `--setting {all,standard,vision}`. `--limit N` writes the first N tasks in total. `standard` comes before `vision`, so a small limit with `--setting all` gives only `standard` tasks. Add `--setting vision` to get `vision` tasks.
 
 ## Comparison with Original Benchmark (Parity)
 
@@ -135,7 +135,7 @@ Links: original benchmark [MMMU-Benchmark/MMMU](https://github.com/MMMU-Benchmar
 ## Troubleshooting
 
 - **Slow first run:** the first `uv run mmmu-pro` downloads the dataset (about 2 GB) into the Hugging Face cache. Set `HF_HOME` to move the cache.
-- **Parity tasks score 0 or show a random letter:** check `agent/response.json` in the trial folder. A non-empty `error` means the API call failed (for example a missing key or rate limit). Lower `n_concurrent_trials` if you see rate limits.
+- **Parity tasks score 0 or show a random letter:** check `agent/response.json` in the trial folder. A non-empty `error` means the API call failed (for example a missing key or rate limit). These trials do not fail: as in upstream, the empty response is scored as a random guess. Before you use a score, count the trials with a non-empty `error`. Lower `n_concurrent_trials` if you see rate limits.
 - **Every trial fails before grading with `cannot change network policy after start`:** the verifier uses `network_mode = "no-network"`, and Harbor enforces it with nftables rules. This needs `CONFIG_NFT_FIB_INET` in the Docker host kernel. Check it with `docker run --rm alpine sh -c 'zcat /proc/config.gz | grep NFT_FIB_INET'`. Some Docker Desktop versions on macOS do not have it (our runs used Docker Desktop with kernel `6.10.14-linuxkit`, which has it). Fix: update Docker Desktop or use a Linux host. For a local check only, you can delete the `network_mode` lines under `[verifier]` and `[verifier.environment]` in each `task.toml`. The verifier then has network access, but it does not use it.
 - **Tests:** `uv run --extra parity --group dev pytest` (the prompt-fidelity test downloads the dataset; set `MMMU_PRO_SKIP_DATA=1` to skip it).
 

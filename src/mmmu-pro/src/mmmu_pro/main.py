@@ -17,7 +17,7 @@ DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parents[4] / "datasets" / "mmmu-pr
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR, help="Directory to write generated tasks")
-    parser.add_argument("--limit", type=int, default=None, help="Generate only the first N tasks")
+    parser.add_argument("--limit", type=int, default=None, help="Generate only the first N tasks (standard comes before vision)")
     parser.add_argument("--overwrite", action="store_true", help="Overwrite existing tasks")
     parser.add_argument(
         "--task-ids",

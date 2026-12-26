@@ -95,6 +95,9 @@ class MMMUProAdapter:
         return upstream_id in self.task_ids or task_name(setting, upstream_id) in self.task_ids
 
     def run(self) -> list[Path]:
+        # A killed run cannot clean up its staging dir.
+        for stale in self.output_dir.glob(".*.partial"):
+            shutil.rmtree(stale)
         standard = self._load("standard")
         difficulty = {row["id"]: row["topic_difficulty"] for row in standard.select_columns(["id", "topic_difficulty"])}
         keep = parity_ids(standard.select_columns(["id", "subject"])) if self.split == "parity" else None
